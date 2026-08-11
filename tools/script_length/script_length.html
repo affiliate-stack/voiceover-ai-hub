@@ -421,6 +421,7 @@
     .seo-section {
       border-top: 1px solid rgba(148, 163, 184, 0.18);
       padding-top: 24px;
+      scroll-margin-top: 96px;
     }
 
     .seo-section h2 {
@@ -438,6 +439,11 @@
       margin: 0 0 0.9rem 0;
       max-width: 780px;
       color: var(--muted);
+    }
+
+    .seo-section a {
+      color: #7dd3fc;
+      text-underline-offset: 3px;
     }
 
     .seo-list {
@@ -471,6 +477,39 @@
     .timing-example span {
       color: var(--muted);
       font-size: 0.84rem;
+    }
+
+    .script-examples {
+      display: grid;
+      gap: 10px;
+      max-width: 900px;
+      margin-top: 12px;
+    }
+
+    .script-example {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .script-example summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .script-example p {
+      max-width: none;
+      margin-top: 0.7rem;
+      margin-bottom: 0;
+    }
+
+    .script-example-note {
+      display: block;
+      margin-top: 0.55rem;
+      color: var(--muted);
+      font-size: 0.78rem;
     }
 
     .faq-list {
@@ -763,7 +802,12 @@
       border-top: 1px solid #d6deea;
     }
 
+    body.theme-light .seo-section a {
+      color: #0369a1;
+    }
+
     body.theme-light .timing-example,
+    body.theme-light .script-example,
     body.theme-light .faq-list details {
       background: #f8fafc;
       border: 1px solid #d6deea;
@@ -976,6 +1020,9 @@
     }
 
     @media (max-width: 760px) {
+      .seo-section {
+        scroll-margin-top: 280px;
+      }
       .site-bar {
         flex-direction: column;
         align-items: flex-start;
@@ -1562,15 +1609,18 @@
     </section>
 
     <section class="seo-section">
-      <h2>Script timer, word count, and read time</h2>
+      <h2>How long is my script? Use the voice-over script calculator</h2>
       <p>
-        Use this script time calculator when you need to turn a draft into a practical recording plan. A word count is a useful starting point, but pauses, music cues, quoted lines, and emphasis can all make a finished read longer.
+        Use this script length calculator when you need to turn a draft into a practical recording plan. Paste the copy to convert word count to read time, then compare the estimate with common voice-over slots. Pauses, music cues, quoted lines, and emphasis can all make a finished read longer.
       </p>
       <ul class="seo-list">
         <li>Paste the final draft, not an outline, for the most useful script-duration estimate.</li>
         <li>Choose a slower pace for teaching, legal copy, demonstrations, or scripts with deliberate pauses.</li>
         <li>Leave a safety buffer, then make one test recording before you commit to a final ad or video slot.</li>
       </ul>
+      <p>
+        Once the timing fits, use the <a href="/tools/character_cost/character_cost.html">ElevenLabs character cost calculator</a> to estimate credits for the same script.
+      </p>
     </section>
 
     <section class="seo-section">
@@ -1595,6 +1645,30 @@
           <strong>90 seconds</strong>
           <span>About 200 words for a longer tutorial, demo, or narrated overview.</span>
         </div>
+      </div>
+    </section>
+
+    <section class="seo-section" id="script-examples">
+      <h2>30-, 60-, and 90-second voice-over script examples</h2>
+      <p>
+        These fill-in-the-blank examples match the normal English planning budgets above: 66, 133, and 200 words after the 12% safety buffer. Replace the bracketed prompts, paste the result into the <a href="#calculator">voice-over script calculator</a>, and shorten it if your delivery needs longer pauses.
+      </p>
+      <div class="script-examples">
+        <details class="script-example" open>
+          <summary>30-second product script · 66 words</summary>
+          <p>Meet [product], the simpler way to [main benefit]. In just a few clicks, you can [primary action], [secondary action], and keep everything organized in one place. No complicated setup, no long learning curve—just a clear workflow built for [audience]. Start with [first step], see the result immediately, and adjust as you go. Try [product] today at [website], and make your next [task] easier with less effort.</p>
+          <span class="script-example-note">Useful for a social ad, short product introduction, or pre-roll message.</span>
+        </details>
+        <details class="script-example">
+          <summary>60-second explainer script · 133 words</summary>
+          <p>If [common problem] keeps slowing you down, [product] gives you a clearer way forward. It helps [audience] [primary benefit] without [main frustration]. Begin by [first step]. Then use [feature one] to [result one], and [feature two] to [result two]. Everything stays organized, so you can spend less time managing the process and more time finishing the work. For example, when you need to [use case], you can [short workflow] and review the result before sharing it. You stay in control, with the flexibility to adjust [important setting] whenever the project changes. You do not need special training, and your team can follow the same repeatable steps from the very first project. Ready to make [task] simpler? Visit [website], try [product], and see how quickly you can move from [starting point] to [desired outcome].</p>
+          <span class="script-example-note">Useful for a product demo, lesson introduction, or concise service overview.</span>
+        </details>
+        <details class="script-example">
+          <summary>90-second narrated overview · 200 words</summary>
+          <p>Every [audience] knows the moment: you need to [important task], but the usual process is slow, scattered, or difficult to repeat. [Product] brings the essential steps together in one clear workflow. Start by [first step], choose [important option], and let [feature one] help you [result one]. From there, use [feature two] to [result two], review the details, and make changes before anything is final. Imagine you are preparing [specific use case]. Instead of switching between several tools, you can [workflow step one], [workflow step two], and keep the latest version organized in one place. That means fewer handoffs, less duplicated work, and more time for the part that needs your judgment. [Product] is designed for [audience description], whether you are working on [use case one], [use case two], or [use case three]. You can begin with a small project, learn the workflow at your own pace, and expand when your needs grow. No advanced setup is required to test the core workflow. If you are ready to spend less time on [frustration] and more time achieving [desired outcome], visit [website]. Try [product] today, follow the guided first step, and see what a simpler process can do for your next project.</p>
+          <span class="script-example-note">Useful for a tutorial opening, campaign overview, or longer product walkthrough.</span>
+        </details>
       </div>
     </section>
 

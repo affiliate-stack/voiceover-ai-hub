@@ -422,6 +422,10 @@
     .keywords-card {
       display: none;
     }
+    .section p a {
+      color: #5eead4;
+      text-underline-offset: 3px;
+    }
     .theme-toggle {
       width: 40px;
       height: 40px;
@@ -449,6 +453,9 @@
       --muted: #475569;
       background: radial-gradient(circle at top, #e2e8f0 0%, #ffffff 50%, #f8fafc 100%);
       color: var(--text);
+    }
+    body.theme-light .section p a {
+      color: #0f766e;
     }
     body.theme-light header {
       background: rgba(255, 255, 255, 0.9);
@@ -801,6 +808,9 @@
           </ul>
         </div>
       </div>
+      <p class="muted" style="margin-top:1rem;">
+        오디오를 만들기 전에 무료 <a href="/ko/tools/script_length/script_length.html">보이스오버 스크립트 시간 계산기</a>로 원고 길이를 확인하고, <a href="/ko/tools/character_cost/character_cost.html">ElevenLabs 글자 수·크레딧 계산기</a>로 예상 사용량을 계획하세요.
+      </p>
     </div>
 
     <div class="container section" id="more">

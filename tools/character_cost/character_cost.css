@@ -634,6 +634,15 @@ body.theme-dark .guide li {
   margin: 0 0 0.85rem;
 }
 
+.guide a {
+  color: var(--accent-strong);
+  text-underline-offset: 3px;
+}
+
+body.theme-dark .guide a {
+  color: #8df3e7;
+}
+
 .guide ul {
   margin: 0;
   padding-left: 1.15rem;

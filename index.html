@@ -424,6 +424,10 @@
     .keywords-card {
       display: none;
     }
+    .section p a {
+      color: #5eead4;
+      text-underline-offset: 3px;
+    }
     .theme-toggle {
       width: 40px;
       height: 40px;
@@ -451,6 +455,9 @@
       --muted: #475569;
       background: radial-gradient(circle at top, #e2e8f0 0%, #ffffff 50%, #f8fafc 100%);
       color: var(--text);
+    }
+    body.theme-light .section p a {
+      color: #0f766e;
     }
     body.theme-light header {
       background: rgba(255, 255, 255, 0.9);
@@ -808,6 +815,9 @@
           </ul>
         </div>
       </div>
+      <p class="muted" style="margin-top:1rem;">
+        Before generating audio, use the free <a href="/tools/script_length/script_length.html">voice-over script calculator</a> to check how long the draft takes, then estimate production credits with the <a href="/tools/character_cost/character_cost.html">ElevenLabs character cost calculator</a>.
+      </p>
     </div>
 
     <div class="container section" id="more">

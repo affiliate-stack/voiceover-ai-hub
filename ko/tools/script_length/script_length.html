@@ -430,6 +430,7 @@
     .seo-section {
       border-top: 1px solid rgba(148, 163, 184, 0.18);
       padding-top: 24px;
+      scroll-margin-top: 96px;
     }
 
     .seo-section h2 {
@@ -447,6 +448,11 @@
       margin: 0 0 0.9rem 0;
       max-width: 780px;
       color: var(--muted);
+    }
+
+    .seo-section a {
+      color: #7dd3fc;
+      text-underline-offset: 3px;
     }
 
     .seo-list {
@@ -480,6 +486,39 @@
     .timing-example span {
       color: var(--muted);
       font-size: 0.84rem;
+    }
+
+    .script-examples {
+      display: grid;
+      gap: 10px;
+      max-width: 900px;
+      margin-top: 12px;
+    }
+
+    .script-example {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .script-example summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .script-example p {
+      max-width: none;
+      margin-top: 0.7rem;
+      margin-bottom: 0;
+    }
+
+    .script-example-note {
+      display: block;
+      margin-top: 0.55rem;
+      color: var(--muted);
+      font-size: 0.78rem;
     }
 
     .faq-list {
@@ -772,7 +811,12 @@
       border-top: 1px solid #d6deea;
     }
 
+    body.theme-light .seo-section a {
+      color: #0369a1;
+    }
+
     body.theme-light .timing-example,
+    body.theme-light .script-example,
     body.theme-light .faq-list details {
       background: #f8fafc;
       border: 1px solid #d6deea;
@@ -985,6 +1029,9 @@
     }
 
     @media (max-width: 760px) {
+      .seo-section {
+        scroll-margin-top: 280px;
+      }
       .site-bar {
         flex-direction: column;
         align-items: flex-start;
@@ -1557,12 +1604,15 @@
     </section>
 
     <section class="seo-section">
-      <h2>한국어 낭독 속도와 분당 글자 수 계획</h2>
+      <h2>내 스크립트는 얼마나 걸리나요? 보이스오버 시간 계산하기</h2>
       <p>
-        한국어 보이스오버는 영어 단어 수만으로 시간을 계획하기보다 글자 수와 실제 읽는 속도를 함께 확인하는 편이 안전합니다. 글자 수는 원고 분량을 비교하는 기준이지만, 띄어쓰기, 휴지, 숫자 읽기, 강조에 따라 실제 낭독 시간은 달라집니다.
+        이 스크립트 길이 계산기에 원고를 붙여넣으면 단어 수를 예상 낭독 시간으로 바꾸고 일반적인 보이스오버 슬롯과 비교할 수 있습니다. 한국어는 띄어쓰기, 휴지, 숫자 읽기, 강조에 따라 실제 시간이 달라지므로 글자 수와 테스트 녹음을 함께 확인하는 편이 안전합니다.
       </p>
       <p>
         이 도구에서 한국어와 읽는 속도를 선택해 같은 원고의 예상 시간을 비교하세요. 분당 글자 수에 하나의 보편적인 답이 있다고 가정하기보다, 최종 원고의 짧은 테스트 녹음으로 실제 보이스오버 시간을 확인하는 것이 가장 정확합니다.
+      </p>
+      <p>
+        길이를 정한 뒤에는 <a href="/ko/tools/character_cost/character_cost.html">ElevenLabs 글자 수·크레딧 계산기</a>에서 같은 스크립트의 예상 크레딧도 확인할 수 있습니다.
       </p>
     </section>
 
@@ -1588,6 +1638,30 @@
           <strong>90초</strong>
           <span>튜토리얼, 데모, 내레이션 개요 기준 약 200단어입니다.</span>
         </div>
+      </div>
+    </section>
+
+    <section class="seo-section" id="script-examples">
+      <h2>30초·60초·90초 보이스오버 스크립트 예시</h2>
+      <p>
+        아래 문안은 광고, 설명 영상, 제품 소개에 바로 맞춰 쓸 수 있는 빈칸형 구조 예시입니다. 대괄호 내용을 바꾼 뒤 <a href="#calculator">스크립트 시간 계산기</a>에 붙여넣고 한국어와 읽는 속도를 선택하세요. 한국어 낭독 시간은 문장 길이와 휴지에 따라 달라지므로 목표 시간보다 조금 짧게 계획하고 실제로 읽어 확인하는 것이 좋습니다.
+      </p>
+      <div class="script-examples">
+        <details class="script-example" open>
+          <summary>30초 제품 소개 스크립트</summary>
+          <p>[제품명]을 소개합니다. [핵심 혜택]을 더 간단하게 실현하는 방법입니다. 몇 번의 클릭만으로 [주요 작업]과 [보조 작업]을 처리하고 모든 내용을 한곳에서 정리할 수 있습니다. 복잡한 설정이나 긴 학습 과정 없이 [대상 고객]에게 맞는 명확한 흐름을 제공합니다. [첫 단계]부터 시작해 결과를 바로 확인하고 필요에 따라 조정하세요. 지금 [웹사이트]에서 [제품명]을 체험하고 다음 [작업]을 더 쉽게 완성해 보세요.</p>
+          <span class="script-example-note">소셜 광고, 짧은 제품 소개, 프리롤 메시지에 적합한 구조입니다.</span>
+        </details>
+        <details class="script-example">
+          <summary>60초 설명 영상 스크립트</summary>
+          <p>[자주 겪는 문제] 때문에 작업이 자꾸 늦어진다면 [제품명]으로 더 명확하게 해결해 보세요. [대상 고객]이 [주요 불편] 없이 [핵심 혜택]을 얻도록 돕습니다. 먼저 [첫 단계]를 진행하세요. 다음으로 [기능 1]을 사용해 [결과 1]을 만들고 [기능 2]로 [결과 2]를 확인합니다. 모든 과정이 한곳에 정리되어 관리 시간은 줄고 실제 작업에 더 집중할 수 있습니다. 예를 들어 [활용 사례]가 필요할 때 [짧은 작업 흐름]을 진행하고 공유 전에 결과를 검토할 수 있습니다. 별도의 전문 교육 없이도 팀이 같은 단계를 반복해서 사용할 수 있습니다. [작업]을 더 간단하게 만들 준비가 되셨나요? [웹사이트]에서 [제품명]을 시작하고 [현재 상태]에서 [원하는 결과]까지 얼마나 빠르게 이동할 수 있는지 확인해 보세요.</p>
+          <span class="script-example-note">제품 데모, 수업 도입부, 서비스 개요에 적합한 구조입니다.</span>
+        </details>
+        <details class="script-example">
+          <summary>90초 내레이션 개요 스크립트</summary>
+          <p>[대상 고객]이라면 누구나 이런 순간을 겪습니다. [중요한 작업]을 끝내야 하지만 기존 과정이 느리고 흩어져 있거나 반복하기 어렵습니다. [제품명]은 필요한 단계를 하나의 명확한 흐름으로 연결합니다. [첫 단계]부터 시작하고 [중요한 옵션]을 선택한 뒤 [기능 1]로 [결과 1]을 만드세요. 이어서 [기능 2]를 사용해 [결과 2]를 확인하고 최종 결정 전에 세부 내용을 검토하고 수정할 수 있습니다. [구체적인 활용 사례]를 준비한다고 가정해 보세요. 여러 도구를 오가는 대신 [작업 단계 1]과 [작업 단계 2]를 진행하고 최신 버전을 한곳에서 관리할 수 있습니다. 그 결과 인수인계와 중복 작업은 줄고 사람의 판단이 필요한 부분에 더 많은 시간을 쓸 수 있습니다. [제품명]은 [활용 사례 1], [활용 사례 2], [활용 사례 3]을 진행하는 [대상 고객 설명]을 위해 설계되었습니다. 작은 프로젝트로 시작해 자신의 속도로 작업 흐름을 익히고 필요가 커질 때 확장할 수 있습니다. [불편]에 쓰는 시간을 줄이고 [원하는 결과]에 집중할 준비가 되었다면 [웹사이트]를 방문하세요. 지금 [제품명]의 안내된 첫 단계를 따라 더 단순한 과정이 다음 프로젝트를 어떻게 바꾸는지 확인해 보세요.</p>
+          <span class="script-example-note">튜토리얼 도입부, 캠페인 개요, 긴 제품 안내에 적합한 구조입니다.</span>
+        </details>
       </div>
     </section>
 
