@@ -55,18 +55,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How do I calculate script length?",
+        "name": "How long is my script?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Paste your script, choose a language and speaking pace, and the calculator estimates word count, read time, and the nearest 15, 30, 45, 60, or 90 second slot."
+          "text": "Paste the script into the calculator and choose the speaking pace. The result updates immediately with word count, estimated duration, and the closest ad slot."
         }
       },
       {
         "@type": "Question",
-        "name": "How many words fit in a 60 second voice-over?",
+        "name": "How many words fit in a 60 second script?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "At a normal English pace of 150 words per minute, 60 seconds is about 150 words before pauses. With this calculator's 12% safety buffer, the planning budget is about 133 words."
+          "text": "At a normal English pace of 150 words per minute, 60 seconds is about 150 words before pauses. With this calculator's 12% safety buffer, plan for about 133 words. Use fewer words when the read needs longer pauses, emphasis, or music transitions."
         }
       },
       {
@@ -79,10 +79,18 @@
       },
       {
         "@type": "Question",
-        "name": "Does the script text leave my browser?",
+        "name": "What is a script time calculator?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The script length calculator runs in the browser and stores optional draft state locally on your device."
+          "text": "A script time calculator converts the words in a draft into an estimated read time at a chosen speaking pace. Use it to plan a voice-over, video, lesson, podcast, or timed ad before recording."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the calculator send my script anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The word count and timing estimate run in your browser. Draft state is stored locally only if your browser allows local storage."
         }
       }
     ]
@@ -1020,19 +1028,56 @@
     }
 
     @media (max-width: 760px) {
-      .seo-section {
-        scroll-margin-top: 280px;
+      .site-header .page-shell {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+      .seo-section,
+      #calculator {
+        scroll-margin-top: 126px;
       }
       .site-bar {
-        flex-direction: column;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: .35rem;
+        padding: .5rem 0;
+      }
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
       }
       .site-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
         width: 100%;
         margin-left: 0;
+        flex-wrap: nowrap;
+        gap: .35rem;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .site-nav::-webkit-scrollbar {
+        display: none;
       }
       .site-nav a {
-        width: auto;
+        flex: 0 0 auto;
+        padding: .4rem .7rem;
+        font-size: .76rem;
+        white-space: nowrap;
+        overflow-wrap: normal;
+      }
+      .theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .lang-link {
+        grid-column: 3;
+        grid-row: 1;
+        padding: .4rem .65rem;
+        white-space: nowrap;
       }
       .hero-btn {
         width: 100%;
@@ -1362,6 +1407,42 @@
     .helper-note {
       color: var(--muted);
     }
+
+    @media (max-width: 540px) {
+      .consent-banner {
+        bottom: .75rem;
+        padding: .75rem .85rem;
+        font-size: .8rem;
+        line-height: 1.3;
+      }
+      .consent-copy {
+        margin: .25rem 0 0;
+        font-size: .74rem;
+      }
+      .consent-toggle {
+        margin-top: .55rem;
+        font-size: .74rem;
+      }
+      .consent-note {
+        margin: .35rem 0 0;
+        font-size: .68rem;
+      }
+      .consent-actions {
+        margin-top: .6rem;
+        gap: .35rem;
+        flex-wrap: nowrap;
+      }
+      .consent-actions button {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 40px;
+        justify-content: center;
+        padding: .45rem .35rem;
+        font-size: .72rem;
+        line-height: 1.15;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1378,7 +1459,7 @@
         <a href="/tools/character_cost/character_cost.html">Cost tool</a>
         <a href="#guide">Guide</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Light theme" title="Light theme">☀️</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Light theme" title="Light theme">☀️</button>
       <a class="lang-link" href="/ko/tools/script_length/script_length.html" hreflang="ko">한국어</a>
     </div>
   </div>
@@ -1656,7 +1737,7 @@
       <div class="script-examples">
         <details class="script-example" open>
           <summary>30-second product script · 66 words</summary>
-          <p>Meet [product], the simpler way to [main benefit]. In just a few clicks, you can [primary action], [secondary action], and keep everything organized in one place. No complicated setup, no long learning curve—just a clear workflow built for [audience]. Start with [first step], see the result immediately, and adjust as you go. Try [product] today at [website], and make your next [task] easier with less effort.</p>
+          <p>Meet [product], the simpler way to [main benefit]. In just a few clicks, you can [primary action], [secondary action], and keep everything organized in one place. No complicated setup, no long learning curve—just a workflow built for [audience]. Start with [first step], see the result immediately, and adjust as you go. Try [product] today at [website], and make your next [task] easier with less effort.</p>
           <span class="script-example-note">Useful for a social ad, short product introduction, or pre-roll message.</span>
         </details>
         <details class="script-example">
@@ -1801,7 +1882,6 @@
       const label = isLight ? THEME_LABELS.light : THEME_LABELS.dark;
       const icon = isLight ? THEME_ICONS.light : THEME_ICONS.dark;
       themeToggle.textContent = icon;
-      themeToggle.setAttribute("aria-pressed", isLight ? "true" : "false");
       themeToggle.setAttribute("aria-label", label);
       themeToggle.title = label;
     }

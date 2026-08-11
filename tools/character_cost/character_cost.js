@@ -359,7 +359,6 @@
         : (locale === 'ko' ? '밝은 테마' : 'Light theme');
       els.themeToggle.setAttribute('aria-label', label);
       els.themeToggle.title = label;
-      els.themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
     }
     try {
       localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');

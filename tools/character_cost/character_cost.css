@@ -804,10 +804,59 @@ body.theme-dark .consent-note {
     padding-right: max(1.75rem, env(safe-area-inset-right));
   }
 
+  .site-header .page-shell {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .site-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
   .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
     margin-left: 0;
-    gap: 0.45rem;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav a {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .theme-toggle {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .lang-link {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 0.4rem 0.65rem;
+    white-space: nowrap;
   }
 
   .form-grid,
@@ -822,6 +871,52 @@ body.theme-dark .consent-note {
   .hero-actions .btn-primary,
   .hero-actions .btn-secondary {
     width: 100%;
+  }
+
+  #calculator,
+  #guide,
+  #faq,
+  #disclosure {
+    scroll-margin-top: 126px;
+  }
+
+  .consent-banner {
+    bottom: 0.75rem;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .consent-copy {
+    margin: 0.25rem 0 0;
+    font-size: 0.74rem;
+  }
+
+  .consent-toggle {
+    margin-top: 0.55rem;
+    font-size: 0.74rem;
+  }
+
+  .consent-note {
+    margin: 0.35rem 0 0;
+    font-size: 0.68rem;
+  }
+
+  .consent-actions {
+    margin-top: 0.6rem;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+  }
+
+  .consent-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    text-align: center;
   }
 }
 

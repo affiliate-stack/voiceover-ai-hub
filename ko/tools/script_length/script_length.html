@@ -56,18 +56,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "스크립트 길이는 어떻게 계산하나요?",
+        "name": "내 스크립트는 얼마나 걸리나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "스크립트를 붙여넣고 언어와 읽는 속도를 선택하면 단어 수, 예상 낭독 시간, 15초·30초·45초·60초·90초 슬롯 적합도를 계산합니다."
+          "text": "스크립트를 붙여넣고 읽는 속도를 선택하면 단어 수, 예상 시간, 가장 가까운 광고 슬롯이 바로 업데이트됩니다."
         }
       },
       {
         "@type": "Question",
-        "name": "60초 보이스오버에는 몇 단어가 들어가나요?",
+        "name": "60초 스크립트에는 몇 단어가 들어가나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "영어 보통 속도 150 WPM에서는 60초가 휴지 전 약 150단어입니다. 이 계산기의 12% 안전 버퍼를 적용한 계획 예산은 약 133단어입니다. 한국어와 다른 언어는 선택한 언어와 속도 설정에 따라 달라집니다."
+          "text": "영어 보통 속도 150 WPM 기준으로 60초는 휴지 전 약 150단어입니다. 이 계산기의 12% 안전 버퍼를 적용하면 약 133단어로 계획하세요. 더 긴 멈춤, 강조, 음악 전환이 필요하면 단어 수를 더 줄이는 것이 좋습니다."
         }
       },
       {
@@ -83,15 +83,15 @@
         "name": "한국어 낭독 속도를 분당 글자 수로 바로 계산할 수 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "글자 수는 원고를 비교하는 데 유용하지만, 띄어쓰기·휴지·강조에 따라 실제 시간은 달라집니다. 이 도구에서 한국어와 읽는 속도를 선택해 예상 시간을 비교하고, 최종본은 짧은 테스트 녹음으로 확인하세요."
+          "text": "글자 수는 원고를 비교하는 데 유용하지만, 실제 시간은 띄어쓰기·휴지·강조에 따라 달라집니다. 한국어와 읽는 속도를 선택해 예상 시간을 비교하고, 최종본은 짧은 테스트 녹음으로 확인하세요."
         }
       },
       {
         "@type": "Question",
-        "name": "입력한 스크립트가 서버로 전송되나요?",
+        "name": "입력한 스크립트가 전송되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "아니요. 계산은 브라우저에서 처리되며, 선택적 임시 저장도 사용자 기기의 로컬 저장소에만 남습니다."
+          "text": "아니요. 단어 수와 예상 시간 계산은 브라우저에서 처리됩니다. 임시 저장 데이터도 브라우저가 허용하는 경우 사용자 기기에만 저장됩니다."
         }
       }
     ]
@@ -1029,19 +1029,56 @@
     }
 
     @media (max-width: 760px) {
-      .seo-section {
-        scroll-margin-top: 280px;
+      .site-header .page-shell {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+      }
+      .seo-section,
+      #calculator {
+        scroll-margin-top: 126px;
       }
       .site-bar {
-        flex-direction: column;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: .35rem;
+        padding: .5rem 0;
+      }
+      .brand {
+        grid-column: 1;
+        grid-row: 1;
       }
       .site-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
         width: 100%;
         margin-left: 0;
+        flex-wrap: nowrap;
+        gap: .35rem;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .site-nav::-webkit-scrollbar {
+        display: none;
       }
       .site-nav a {
-        width: auto;
+        flex: 0 0 auto;
+        padding: .4rem .7rem;
+        font-size: .76rem;
+        white-space: nowrap;
+        overflow-wrap: normal;
+      }
+      .theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .lang-link {
+        grid-column: 3;
+        grid-row: 1;
+        padding: .4rem .65rem;
+        white-space: nowrap;
       }
       .hero-btn {
         width: 100%;
@@ -1359,6 +1396,42 @@
     .cookie-settings-link:focus {
       text-decoration: underline;
     }
+
+    @media (max-width: 540px) {
+      .consent-banner {
+        bottom: .75rem;
+        padding: .75rem .85rem;
+        font-size: .8rem;
+        line-height: 1.3;
+      }
+      .consent-copy {
+        margin: .25rem 0 0;
+        font-size: .74rem;
+      }
+      .consent-toggle {
+        margin-top: .55rem;
+        font-size: .74rem;
+      }
+      .consent-note {
+        margin: .35rem 0 0;
+        font-size: .68rem;
+      }
+      .consent-actions {
+        margin-top: .6rem;
+        gap: .35rem;
+        flex-wrap: nowrap;
+      }
+      .consent-actions button {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 40px;
+        justify-content: center;
+        padding: .45rem .35rem;
+        font-size: .72rem;
+        line-height: 1.15;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1375,7 +1448,7 @@
         <a href="/ko/tools/character_cost/character_cost.html">크레딧 계산기</a>
         <a href="#guide">가이드</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="밝은 테마" title="밝은 테마">☀️</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="밝은 테마" title="밝은 테마">☀️</button>
       <a class="lang-link" href="/tools/script_length/script_length.html" hreflang="en">English</a>
     </div>
   </div>
@@ -1443,7 +1516,7 @@
                     <option value="fr">프랑스어</option>
                     <option value="es">스페인어</option>
                     <option value="de">독일어</option>
-                    <option value="ko">한국어</option>
+                    <option value="ko" selected>한국어</option>
                   </select>
                 </div>
                 <div class="field">
@@ -1793,7 +1866,6 @@
       const label = isLight ? THEME_LABELS.light : THEME_LABELS.dark;
       const icon = isLight ? THEME_ICONS.light : THEME_ICONS.dark;
       themeToggle.textContent = icon;
-      themeToggle.setAttribute("aria-pressed", isLight ? "true" : "false");
       themeToggle.setAttribute("aria-label", label);
       themeToggle.title = label;
     }
@@ -1818,7 +1890,7 @@
   }
 
   function getSampleScript(lang) {
-    return SAMPLE_SCRIPTS[lang] || SAMPLE_SCRIPTS.en;
+    return SAMPLE_SCRIPTS[lang] || SAMPLE_SCRIPTS.ko;
   }
 
   function clampInputLength() {
@@ -2071,7 +2143,7 @@
     const words = countWords(text, countNumbersToggle.checked);
     const chars = text.length;
 
-    const lang = languageSelect.value in WPM_TABLE ? languageSelect.value : "en";
+    const lang = languageSelect.value in WPM_TABLE ? languageSelect.value : "ko";
     const pace = paceSelect.value;
     const wpm = WPM_TABLE[lang][pace];
 
