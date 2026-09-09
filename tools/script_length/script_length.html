@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Script Timer &amp; Length Calculator | Word Count to Read Time</title>
+  <title>Free Script Timer &amp; Length Calculator | Words to Time</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free script timer and script length calculator. Convert word count to estimated read time, check 15-90 second slots, and plan voice-over timing.">
+  <meta name="description" content="How long is your script? Paste your text to estimate voice-over read time, count words, and fit 15-90 second slots. Free, no sign-up.">
   <meta name="robots" content="index,follow">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
   <link rel="icon" type="image/x-icon" sizes="any" href="/favicon.ico" />
@@ -18,8 +18,8 @@
   <link rel="alternate" hreflang="en" href="https://voiceoveraihub.com/tools/script_length/script_length.html" />
   <link rel="alternate" hreflang="ko" href="https://voiceoveraihub.com/ko/tools/script_length/script_length.html" />
   <link rel="alternate" hreflang="x-default" href="https://voiceoveraihub.com/tools/script_length/script_length.html" />
-  <meta property="og:title" content="Script Timer &amp; Length Calculator | Word Count to Read Time" />
-  <meta property="og:description" content="Convert script word count to estimated read time and check 15-90 second voice-over slots in your browser." />
+  <meta property="og:title" content="Free Script Timer &amp; Length Calculator | Words to Time" />
+  <meta property="og:description" content="How long is your script? Paste your text to estimate voice-over read time, count words, and fit 15-90 second slots. Free, no sign-up." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://voiceoveraihub.com/tools/script_length/script_length.html" />
   <meta property="og:image" content="https://voiceoveraihub.com/favicons/favicon.jpg" />
@@ -27,8 +27,8 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ko_KR" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Script Timer &amp; Length Calculator | Word Count to Read Time" />
-  <meta name="twitter:description" content="Convert script word count to estimated read time and check 15-90 second voice-over slots in your browser." />
+  <meta name="twitter:title" content="Free Script Timer &amp; Length Calculator | Words to Time" />
+  <meta name="twitter:description" content="How long is your script? Paste your text to estimate voice-over read time, count words, and fit 15-90 second slots. Free, no sign-up." />
   <meta name="twitter:image" content="https://voiceoveraihub.com/favicons/favicon.jpg" />
 
   <script type="application/ld+json">
@@ -67,6 +67,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "At a normal English pace of 150 words per minute, 60 seconds is about 150 words before pauses. With this calculator's 12% safety buffer, plan for about 133 words. Use fewer words when the read needs longer pauses, emphasis, or music transitions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many words fit in a 15, 30, or 45 second script?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At this calculator's normal English pace of 150 words per minute, with a 12% timing buffer, plan for about 33 words in 15 seconds, 66 words in 30 seconds, or 100 words in 45 seconds. These are planning budgets, not recording guarantees; allow more time for pauses or emphasis."
         }
       },
       {
@@ -462,7 +470,7 @@
 
     .timing-examples {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -473,6 +481,10 @@
       padding: 12px;
       background: rgba(15, 23, 42, 0.5);
       min-height: 112px;
+    }
+
+    .timing-examples + p {
+      margin-top: 12px;
     }
 
     .timing-example strong {
@@ -1472,7 +1484,7 @@
         <span class="pill">Tool · Script timing</span>
         <h1>Script Timer &amp; Length Calculator</h1>
         <p>
-          Paste your voice-over script to convert word count to estimated read time. Pick a language and pace, then check duration, 15-90 second slots, and a safety buffer. All calculations stay on your device.
+          How long is your script? Paste your voice-over text to count words and estimate read time. Choose a language, pace, and 15-90 second target. Free to use, with no sign-up; your script stays on your device.
         </p>
         <div class="hero-actions">
           <a class="hero-btn primary" href="#calculator">Jump to calculator</a>
@@ -1719,6 +1731,10 @@
           <span>About 66 words for a social ad, product hook, or quick explainer.</span>
         </div>
         <div class="timing-example">
+          <strong>45 seconds</strong>
+          <span>About 100 words for a short demo, podcast intro, or longer ad read.</span>
+        </div>
+        <div class="timing-example">
           <strong>60 seconds</strong>
           <span>About 133 words for a complete promotional voice-over or lesson segment.</span>
         </div>
@@ -1727,6 +1743,9 @@
           <span>About 200 words for a longer tutorial, demo, or narrated overview.</span>
         </div>
       </div>
+      <p>
+        Budget formula: target seconds × words per minute ÷ 60 ÷ 1.12, rounded down. For example, a 45-second target gives 100 words at 150 WPM. The buffer adds 12% to estimated speaking time; it is not a fixed 12-second pause. Select your language and pace in the <a href="#calculator">calculator</a> for your own budget.
+      </p>
     </section>
 
     <section class="seo-section" id="script-examples">
@@ -1763,6 +1782,10 @@
         <details>
           <summary>How many words fit in a 60 second script?</summary>
           <p>At a normal English pace of 150 words per minute, 60 seconds is about 150 words before pauses. With this calculator's 12% safety buffer, plan for about 133 words. Use fewer words when the read needs longer pauses, emphasis, or music transitions.</p>
+        </details>
+        <details>
+          <summary>How many words fit in a 15, 30, or 45 second script?</summary>
+          <p>At this calculator's normal English pace of 150 words per minute, with a 12% timing buffer, plan for about 33 words in 15 seconds, 66 words in 30 seconds, or 100 words in 45 seconds. These are planning budgets, not recording guarantees; allow more time for pauses or emphasis.</p>
         </details>
         <details>
           <summary>Can I use this as a script timer?</summary>

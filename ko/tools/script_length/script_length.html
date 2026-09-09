@@ -72,6 +72,14 @@
       },
       {
         "@type": "Question",
+        "name": "15초·30초·45초 영어 스크립트에는 몇 단어가 들어가나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "이 계산기의 영어 보통 속도 150 WPM과 12% 시간 버퍼를 적용하면 15초는 약 33단어, 30초는 약 66단어, 45초는 약 100단어입니다. 녹음 시간을 보장하는 값이 아닌 계획 기준이므로 멈춤이나 강조가 필요하면 여유를 더 두세요. 한국어 원고는 계산기에서 한국어와 읽는 속도를 선택해 확인하세요."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "스크립트 타이머로 사용할 수 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -463,7 +471,7 @@
 
     .timing-examples {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -474,6 +482,10 @@
       padding: 12px;
       background: rgba(15, 23, 42, 0.5);
       min-height: 112px;
+    }
+
+    .timing-examples + p {
+      margin-top: 12px;
     }
 
     .timing-example strong {
@@ -1704,6 +1716,10 @@
           <span>소셜 광고, 제품 훅, 짧은 설명 영상 기준 약 66단어입니다.</span>
         </div>
         <div class="timing-example">
+          <strong>45초</strong>
+          <span>짧은 데모, 팟캐스트 도입부, 긴 광고 문구 기준 약 100단어입니다.</span>
+        </div>
+        <div class="timing-example">
           <strong>60초</strong>
           <span>프로모션 보이스오버나 강의 한 구간 기준 약 133단어입니다.</span>
         </div>
@@ -1712,6 +1728,9 @@
           <span>튜토리얼, 데모, 내레이션 개요 기준 약 200단어입니다.</span>
         </div>
       </div>
+      <p>
+        계산식은 목표 시간(초) × 분당 단어 수 ÷ 60 ÷ 1.12이며 소수점 이하는 버립니다. 예를 들어 영어 150 WPM으로 45초를 계획하면 100단어입니다. 버퍼는 예상 낭독 시간의 12%를 더하는 방식이며 고정된 12초 휴식이 아닙니다. 한국어 원고는 <a href="#calculator">계산기</a>에서 한국어와 읽는 속도를 선택해 확인하세요.
+      </p>
     </section>
 
     <section class="seo-section" id="script-examples">
@@ -1748,6 +1767,10 @@
         <details>
           <summary>60초 스크립트에는 몇 단어가 들어가나요?</summary>
           <p>영어 보통 속도 150 WPM 기준으로 60초는 휴지 전 약 150단어입니다. 이 계산기의 12% 안전 버퍼를 적용하면 약 133단어로 계획하세요. 더 긴 멈춤, 강조, 음악 전환이 필요하면 단어 수를 더 줄이는 것이 좋습니다.</p>
+        </details>
+        <details>
+          <summary>15초·30초·45초 영어 스크립트에는 몇 단어가 들어가나요?</summary>
+          <p>이 계산기의 영어 보통 속도 150 WPM과 12% 시간 버퍼를 적용하면 15초는 약 33단어, 30초는 약 66단어, 45초는 약 100단어입니다. 녹음 시간을 보장하는 값이 아닌 계획 기준이므로 멈춤이나 강조가 필요하면 여유를 더 두세요. 한국어 원고는 계산기에서 한국어와 읽는 속도를 선택해 확인하세요.</p>
         </details>
         <details>
           <summary>스크립트 타이머로 사용할 수 있나요?</summary>

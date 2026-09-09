@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ElevenLabs Character Cost Calculator | Voiceover AI Hub</title>
-  <meta name="description" content="Estimate ElevenLabs text-to-speech characters, monthly credits, audio minutes, and plan fit before generating AI voiceovers." />
+  <title>ElevenLabs Credit Calculator | Characters &amp; Monthly Usage</title>
+  <meta name="description" content="Free ElevenLabs character and credit calculator. Estimate monthly TTS usage, include retries, and compare plan allowances. No sign-up or script upload." />
   <meta name="robots" content="index,follow" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
   <link rel="icon" type="image/x-icon" sizes="any" href="/favicon.ico" />
@@ -18,8 +18,8 @@
   <link rel="alternate" hreflang="en" href="https://voiceoveraihub.com/tools/character_cost/character_cost.html" />
   <link rel="alternate" hreflang="ko" href="https://voiceoveraihub.com/ko/tools/character_cost/character_cost.html" />
   <link rel="alternate" hreflang="x-default" href="https://voiceoveraihub.com/tools/character_cost/character_cost.html" />
-  <meta property="og:title" content="ElevenLabs Character Cost Calculator | Voiceover AI Hub" />
-  <meta property="og:description" content="Estimate text-to-speech characters, monthly credits, audio minutes, and plan fit before creating AI voiceovers." />
+  <meta property="og:title" content="ElevenLabs Credit Calculator | Characters &amp; Monthly Usage" />
+  <meta property="og:description" content="Free ElevenLabs character and credit calculator. Estimate monthly TTS usage, include retries, and compare plan allowances. No sign-up or script upload." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://voiceoveraihub.com/tools/character_cost/character_cost.html" />
   <meta property="og:image" content="https://voiceoveraihub.com/favicons/favicon.jpg" />
@@ -27,16 +27,16 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ko_KR" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="ElevenLabs Character Cost Calculator | Voiceover AI Hub" />
-  <meta name="twitter:description" content="Estimate text-to-speech characters, monthly credits, audio minutes, and plan fit before creating AI voiceovers." />
+  <meta name="twitter:title" content="ElevenLabs Credit Calculator | Characters &amp; Monthly Usage" />
+  <meta name="twitter:description" content="Free ElevenLabs character and credit calculator. Estimate monthly TTS usage, include retries, and compare plan allowances. No sign-up or script upload." />
   <meta name="twitter:image" content="https://voiceoveraihub.com/favicons/favicon.jpg" />
-  <link rel="stylesheet" href="/tools/character_cost/character_cost.css?v=20260811-1" />
+  <link rel="stylesheet" href="/tools/character_cost/character_cost.css?v=20260909-1" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "ElevenLabs Character Cost Calculator",
+    "name": "ElevenLabs Character and Credit Calculator",
     "url": "https://voiceoveraihub.com/tools/character_cost/character_cost.html",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
@@ -59,23 +59,31 @@
         "name": "How does this ElevenLabs character calculator work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It counts pasted text or estimates characters from words, multiplies by scripts per month, then applies buffer, regeneration, and credit-per-character assumptions."
+          "text": "The calculator counts your pasted text, including spaces and punctuation, or estimates characters from words. It multiplies that count by scripts per month, adds the safety buffer, then applies the regeneration multiplier and credits per character. Buffered characters and final credits are rounded up."
         }
       },
       {
         "@type": "Question",
-        "name": "Does this tool call the ElevenLabs API?",
+        "name": "Does this calculator know my exact ElevenLabs billing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The calculator runs entirely in the browser and does not send script text to a server or API."
+          "text": "No. It is an estimate based on public credit allowances and the assumptions you choose. Your actual usage can vary by model, product, API setting, and billing changes."
         }
       },
       {
         "@type": "Question",
-        "name": "Are the plan estimates exact?",
+        "name": "Is my pasted script private?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. They are planning estimates based on public credit allowances and editable assumptions. Always confirm current pricing and credit behavior on ElevenLabs before buying."
+          "text": "Yes. This tool runs in the browser and does not send your script text to Voiceover AI Hub, ElevenLabs, or another API."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What credit rate should I use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use 1.0 credit per character for conservative standard TTS planning. Use a lower custom value only when you know your selected model or API path has discounted usage."
         }
       }
     ]
@@ -105,7 +113,7 @@
 <main>
   <section class="page-shell hero">
     <span class="kicker">Tool · ElevenLabs credits</span>
-    <h1>ElevenLabs character cost calculator</h1>
+    <h1>ElevenLabs character &amp; credit calculator</h1>
     <p>
       Estimate how many text-to-speech characters and credits your scripts may use before you generate AI voiceovers. Paste a sample script or plan from average word count, then adjust buffer, regenerations, and credit assumptions.
     </p>
@@ -233,13 +241,29 @@
       </div>
       <div class="plan-list" id="planRows" aria-label="Public credit allowance comparison"></div>
       <p class="source-note">
-        Planning data is based on public ElevenLabs pricing and FAQ text checked on July 12, 2026. Text-to-speech can use 0.5 or 1 credit per character depending on the selected model and usage. Pricing and model credit rules can change, so confirm the current details on
+        Public plan allowances and TTS credit assumptions checked on September 9, 2026. Use the rate that applies to your model and API usage; the 0.5 option is a discounted planning assumption, not a rate for every Flash/Turbo request. Confirm current details on
         <a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener noreferrer">ElevenLabs pricing</a>.
       </p>
+      <p class="source-note">The comparison assumes your full monthly allowance is available for TTS. If you spend credits on other products, choose Custom monthly credits and enter the amount left for voiceovers.</p>
     </aside>
   </div>
 
   <div class="page-shell guide" id="guide">
+    <section id="credit-example">
+      <h2>How to estimate ElevenLabs credits: a worked example</h2>
+      <p>Suppose each script contains 1,000 characters, including spaces and punctuation, and you produce 20 scripts a month. With a 15% safety buffer, a 1.25× regeneration multiplier, and 1 credit per character:</p>
+      <ol>
+        <li>Monthly text: 1,000 × 20 = 20,000 characters.</li>
+        <li>Text plus buffer: 20,000 × 1.15 = 23,000 characters.</li>
+        <li>Including retries: 23,000 × 1.25 × 1 = <strong>28,750 estimated credits</strong>.</li>
+      </ol>
+      <p>At a confirmed rate of 0.5 credit per character, the same workload would use 14,375 estimated credits. The text length has not changed; only the credit rate has. Change the inputs in the <a href="#calculator">credit calculator</a> to match your own workload.</p>
+    </section>
+    <section>
+      <h2>Characters, credits, and audio minutes are different</h2>
+      <p>Characters measure the text you submit. Credits estimate generation usage at your chosen rate. Audio minutes estimate the length of the final scripts at your chosen speaking pace; this tool does not add retry time or the credit buffer to that duration.</p>
+      <p>When the text box is empty, the estimate is words × average letters per word, plus one space between words. The default 150 words and 5 letters per word therefore give 899 characters. Paste the final script for a count based on actual text, especially for translated scripts. This is a credit budget, not a dollar quote or a reading of your account balance.</p>
+    </section>
     <section>
       <h2>When this calculator is useful</h2>
       <p>
@@ -263,6 +287,10 @@
     <section id="faq">
       <h2>FAQ</h2>
       <div class="faq-list">
+        <details>
+          <summary>How does this ElevenLabs character calculator work?</summary>
+          <p>The calculator counts your pasted text, including spaces and punctuation, or estimates characters from words. It multiplies that count by scripts per month, adds the safety buffer, then applies the regeneration multiplier and credits per character. Buffered characters and final credits are rounded up.</p>
+        </details>
         <details>
           <summary>Does this calculator know my exact ElevenLabs billing?</summary>
           <p>No. It is an estimate based on public credit allowances and the assumptions you choose. Your actual usage can vary by model, product, API setting, and billing changes.</p>
@@ -311,6 +339,6 @@
   </div>
 </div>
 <script defer src="/consent.js"></script>
-<script defer src="/tools/character_cost/character_cost.js?v=20260811-1"></script>
+<script defer src="/tools/character_cost/character_cost.js?v=20260909-1"></script>
 </body>
 </html>

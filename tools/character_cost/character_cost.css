@@ -608,6 +608,7 @@ body.theme-dark .source-note a {
 .guide section {
   border-top: 1px solid var(--line);
   padding-top: 22px;
+  scroll-margin-top: 96px;
 }
 
 body.theme-dark .guide section {
@@ -875,6 +876,7 @@ body.theme-dark .consent-note {
 
   #calculator,
   #guide,
+  #credit-example,
   #faq,
   #disclosure {
     scroll-margin-top: 126px;
