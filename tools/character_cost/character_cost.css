@@ -228,6 +228,10 @@ body.theme-dark .hero p {
   color: var(--muted-dark);
 }
 
+.hero .affiliate-disclosure {
+  margin: 0.7rem 0 0.5rem;
+}
+
 .hero-actions {
   display: flex;
   gap: 0.7rem;
