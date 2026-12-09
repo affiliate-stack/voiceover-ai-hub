@@ -139,6 +139,11 @@
           <textarea id="scriptText" maxlength="40000" placeholder="대표적인 보이스오버 스크립트 하나를 붙여넣으세요. 비워 두면 단어 수로 추정합니다."></textarea>
           <span class="hint">모든 계산은 브라우저에서 처리됩니다. 텍스트는 업로드되지 않습니다.</span>
         </div>
+        <div class="field" id="sharedCountField" style="display:none">
+          <label for="sharedChars">공유된 스크립트의 글자 수</label>
+          <input id="sharedChars" type="number" min="0" step="1" readonly />
+          <span class="hint">원문은 공유되지 않습니다. 단어 수를 바꾸거나 새 스크립트를 붙여넣어 다시 계산하세요.</span>
+        </div>
         <div class="field">
           <label for="wordsPerScript">스크립트당 단어 수</label>
           <input id="wordsPerScript" type="number" min="0" step="1" value="150" />
@@ -203,6 +208,7 @@
       </div>
       <div class="controls-row">
         <button class="btn-primary" type="button" id="copyButton">요약 복사</button>
+        <button class="btn-ghost" type="button" id="shareButton">예상치 링크 복사</button>
         <button class="btn-ghost" type="button" id="resetButton">초기화</button>
         <span class="hint" id="copyFeedback" aria-live="polite"></span>
       </div>
@@ -342,6 +348,6 @@
   </div>
 </div>
 <script defer src="/consent.js"></script>
-<script defer src="/tools/character_cost/character_cost.js?v=20260909-1"></script>
+<script defer src="/tools/character_cost/character_cost.js?v=20261209-1"></script>
 </body>
 </html>

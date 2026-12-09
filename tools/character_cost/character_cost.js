@@ -113,6 +113,67 @@
     themeToggle: document.getElementById('themeToggle')
   };
 
+  const shareFields = ['words', 'scripts', 'avgChars', 'wpm', 'buffer', 'generations',
+    'creditRate', 'customCreditRate', 'plan', 'customPlanCredits'];
+  const sharedCount = document.getElementById('sharedChars');
+  const countField = document.getElementById('sharedCountField');
+  const sharedView = location.hash.startsWith('#estimate=');
+
+  function clearSharedCount() {
+    sharedCount.value = '';
+    countField.style.display = 'none';
+  }
+
+  function openEstimate() {
+    // A shared scenario starts from form defaults and never replaces a saved private draft.
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (params.get('estimate') !== '1') return;
+    for (const key of shareFields) {
+      const field = els[key];
+      const value = params.get(key);
+      if (!value || value.length > 24) continue;
+      if (field.tagName === 'SELECT') {
+        if (Array.from(field.options).some(option => option.value === value)) field.value = value;
+      } else if (/^\d+(?:\.\d+)?$/.test(value) && Number(value) <= Number.MAX_SAFE_INTEGER &&
+                 Number(value) >= Number(field.min || 0) && (!field.max || Number(value) <= Number(field.max))) {
+        field.value = value;
+      }
+    }
+    const chars = params.get('chars');
+    if (/^\d{1,5}$/.test(chars) && Number(chars) <= 40000) {
+      sharedCount.value = chars;
+      countField.style.display = 'grid';
+    }
+  }
+
+  function estimateLink() {
+    const url = new URL(location.pathname, location.origin);
+    const params = new URLSearchParams({estimate: '1'});
+    for (const key of shareFields) {
+      const field = els[key];
+      if (key === 'customCreditRate' && els.creditRate.value !== 'custom') continue;
+      if (key === 'customPlanCredits' && els.plan.value !== 'custom') continue;
+      params.set(key, field.value || field.min || '0');
+    }
+    const sample = estimateCharacters();
+    if (sample.source !== 'words') {
+      params.set('chars', String(sample.characters));
+      params.set('words', String(sample.words));
+    }
+    url.hash = params.toString();
+    return url.href;
+  }
+
+  async function shareEstimate() {
+    const url = estimateLink();
+    try {
+      await navigator.clipboard.writeText(url);
+      els.copyFeedback.textContent = locale === 'ko' ? '링크 복사됨 (스크립트 제외)' : 'Link copied (script text excluded)';
+    } catch {
+      window.prompt(locale === 'ko' ? '예상치 링크 복사' : 'Copy this estimate link', url);
+    }
+  }
+
   function numberFormat(value, options) {
     return new Intl.NumberFormat(locale === 'ko' ? 'ko-KR' : 'en-US', options).format(value);
   }
@@ -142,6 +203,9 @@
     }
 
     const words = Math.max(0, toNumber(els.words, 0));
+    if (sharedCount && sharedCount.value !== '') {
+      return {source: 'counts', words, characters: Number(sharedCount.value)};
+    }
     const avgChars = Math.max(1, toNumber(els.avgChars, 5));
     const spaces = words > 0 ? Math.max(0, words - 1) : 0;
     return {
@@ -235,7 +299,9 @@
   function recalculate() {
     toggleCustomFields();
     const result = resultSnapshot();
-    const sourceLabel = result.perScript.source === 'text' ? t.basedOnText : t.estimatedFromWords;
+    const sourceLabel = result.perScript.source === 'counts'
+      ? (locale === 'ko' ? '공유된 글자 수 기준' : 'Shared character count')
+      : (result.perScript.source === 'text' ? t.basedOnText : t.estimatedFromWords);
 
     els.bufferValue.textContent = result.buffer + '%';
     els.charactersPerScript.textContent = compact(result.perScript.characters);
@@ -264,7 +330,7 @@
     }
 
     renderPlanRows(result.estimatedCredits, result.matchPlan);
-    persistState();
+    if (!sharedView) persistState();
   }
 
   function summaryText() {
@@ -272,7 +338,7 @@
     const recommended = result.matchPlan ? result.matchPlan.name : 'Enterprise';
     return [
       t.summary,
-      '- ' + t.source + ': ' + (result.perScript.source === 'text' ? t.sourceText : t.sourceWords),
+      '- ' + t.source + ': ' + (result.perScript.source === 'counts' ? t.charsPerScript : result.perScript.source === 'text' ? t.sourceText : t.sourceWords),
       '- Characters per script: ' + result.perScript.characters,
       '- Scripts per month: ' + result.scripts,
       '- Monthly characters: ' + result.monthlyCharacters,
@@ -335,6 +401,7 @@
   }
 
   function resetDefaults() {
+    if (sharedCount) clearSharedCount();
     els.text.value = '';
     els.words.value = '150';
     els.scripts.value = '20';
@@ -381,6 +448,13 @@
   }
 
   function attachEvents() {
+    const shareButton = document.getElementById('shareButton');
+    if (shareButton) {
+      shareButton.addEventListener('click', shareEstimate);
+      for (const field of [els.words, els.avgChars, els.text]) {
+        field.addEventListener('input', clearSharedCount);
+      }
+    }
     [
       els.text,
       els.words,
@@ -432,8 +506,13 @@
     }
   }
 
+  window.addEventListener('hashchange', function () {
+    if (location.hash.startsWith('#estimate=')) location.reload();
+  });
+
   hydrateTheme();
-  hydrateState();
+  if (sharedView && sharedCount) openEstimate();
+  else hydrateState();
   attachEvents();
   recalculate();
 })();

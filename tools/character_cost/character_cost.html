@@ -139,6 +139,11 @@
           <textarea id="scriptText" maxlength="40000" placeholder="Paste one typical voiceover script here. Leave blank to estimate from word count."></textarea>
           <span class="hint">All counting happens in your browser. The text is not uploaded.</span>
         </div>
+        <div class="field" id="sharedCountField" style="display:none">
+          <label for="sharedChars">Characters in shared script</label>
+          <input id="sharedChars" type="number" min="0" step="1" readonly />
+          <span class="hint">Only counts were shared. Change the word count or paste a script to start a new estimate.</span>
+        </div>
         <div class="field">
           <label for="wordsPerScript">Words per script</label>
           <input id="wordsPerScript" type="number" min="0" step="1" value="150" />
@@ -203,6 +208,7 @@
       </div>
       <div class="controls-row">
         <button class="btn-primary" type="button" id="copyButton">Copy summary</button>
+        <button class="btn-ghost" type="button" id="shareButton">Share this estimate</button>
         <button class="btn-ghost" type="button" id="resetButton">Reset</button>
         <span class="hint" id="copyFeedback" aria-live="polite"></span>
       </div>
@@ -347,6 +353,6 @@
   </div>
 </div>
 <script defer src="/consent.js"></script>
-<script defer src="/tools/character_cost/character_cost.js?v=20260909-1"></script>
+<script defer src="/tools/character_cost/character_cost.js?v=20261209-1"></script>
 </body>
 </html>
